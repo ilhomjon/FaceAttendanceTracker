@@ -39,7 +39,7 @@ The core of the application uses computer vision to identify users. Instead of t
 
 1.  **Clone the Repository:**
     ```bash
-    git clone https://github.com/your-username/face-attendance-tracker.git
+    git clone https://github.com/your-username/FaceAttendanceTracker.git
     ```
 2.  **Install Dependencies:**
     Ensure you have Python installed, then run:
@@ -48,7 +48,7 @@ The core of the application uses computer vision to identify users. Instead of t
     ```
 3.  **Run the Application:**
     ```bash
-    python main.py
+    npm start
     ```
 
 ---
