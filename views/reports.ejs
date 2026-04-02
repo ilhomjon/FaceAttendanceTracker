@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div class="container">
+  <h1>Salary Reports</h1>
+
+  <form id="reportForm" class="filter-bar">
+    <div class="filter-group">
+      <label for="reportStartDate">From *</label>
+      <input type="date" id="reportStartDate" required>
+    </div>
+    <div class="filter-group">
+      <label for="reportEndDate">To *</label>
+      <input type="date" id="reportEndDate" required>
+    </div>
+    <div class="filter-group">
+      <label for="reportUser">Employee</label>
+      <select id="reportUser">
+        <option value="">All</option>
+        <% users.forEach(u => { %>
+        <option value="<%= u.id %>"><%= u.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Generate Report</button>
+      <button type="button" id="exportBtn" class="btn btn-success" disabled>Export CSV</button>
+    </div>
+  </form>
+
+  <div class="table-info">
+    <span>Grand Total: <strong>$<span id="grandTotal">0.00</span></strong></span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Hourly Rate</th>
+          <th>Days</th>
+          <th>Total Hours</th>
+          <th>Regular Hrs</th>
+          <th>Overtime Hrs</th>
+          <th>Regular Pay</th>
+          <th>Overtime Pay</th>
+          <th>Gross Pay</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="/js/reports.js"></script>
+<%- include('partials/footer') %>

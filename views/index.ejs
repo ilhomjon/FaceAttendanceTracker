@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div class="container">
+  <div class="hero">
+    <h1>Attendance Tracker</h1>
+    <p>Face recognition powered attendance management system</p>
+    <div class="hero-actions">
+      <% if (currentUser) { %>
+      <a href="/register" class="btn btn-primary">Register Employee</a>
+      <a href="/attendance" class="btn btn-success">Mark Attendance</a>
+      <% } else { %>
+      <a href="/login" class="btn btn-login-hero">Login to Get Started</a>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (currentUser) { %>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Employees</h3>
+      <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.totalEmployees : 0 %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Present Today</h3>
+      <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.presentToday : 0 %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Late Today</h3>
+      <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.lateToday : 0 %></p>
+    </div>
+    <div class="stat-card">
+      <h3>Absent Today</h3>
+      <p class="stat-number"><%= typeof stats !== 'undefined' ? stats.absentToday : 0 %></p>
+    </div>
+  </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

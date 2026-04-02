@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div class="container">
+  <h1>Register Employee</h1>
+  <div class="register-grid">
+    <div class="form-section">
+      <form id="userForm">
+        <div class="form-group">
+          <label for="employee_id">Employee ID *</label>
+          <input type="text" id="employee_id" name="employee_id" required>
+        </div>
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </div>
+        <div class="form-group">
+          <label for="department">Department</label>
+          <input type="text" id="department" name="department">
+        </div>
+        <div class="form-group">
+          <label for="hourly_rate">Hourly Rate ($)</label>
+          <input type="number" id="hourly_rate" name="hourly_rate" step="0.01" min="0" value="0">
+        </div>
+      </form>
+
+      <% if (typeof users !== 'undefined' && users.length > 0) { %>
+      <div class="registered-list">
+        <h3>Registered Employees (<%= users.length %>)</h3>
+        <ul>
+          <% users.forEach(u => { %>
+          <li><strong><%= u.employee_id %></strong> - <%= u.name %> (<%= u.department || 'N/A' %>)</li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="camera-section">
+      <div class="video-container">
+        <video id="video" autoplay muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div id="status" class="status-message">Initializing...</div>
+      <div class="capture-controls">
+        <button id="captureBtn" class="btn btn-primary">Capture Face</button>
+        <span>Captures: <strong id="captureCount">0</strong>/5</span>
+        <button id="saveBtn" class="btn btn-success" disabled>Save & Enroll</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/face-api.min.js"></script>
+<script src="/js/register.js"></script>
+<%- include('partials/footer') %>

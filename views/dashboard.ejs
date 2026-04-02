@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div class="container">
+  <h1>Attendance Dashboard</h1>
+
+  <form id="filterForm" class="filter-bar">
+    <div class="filter-group">
+      <label for="filterUser">Employee</label>
+      <select id="filterUser">
+        <option value="">All</option>
+        <% users.forEach(u => { %>
+        <option value="<%= u.id %>"><%= u.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="filterDepartment">Department</label>
+      <input type="text" id="filterDepartment" placeholder="e.g. Engineering">
+    </div>
+    <div class="filter-group">
+      <label for="filterStartDate">From</label>
+      <input type="date" id="filterStartDate">
+    </div>
+    <div class="filter-group">
+      <label for="filterEndDate">To</label>
+      <input type="date" id="filterEndDate">
+    </div>
+    <div class="filter-group">
+      <label for="filterStatus">Status</label>
+      <select id="filterStatus">
+        <option value="">All</option>
+        <option value="present">Present</option>
+        <option value="late">Late</option>
+      </select>
+    </div>
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Filter</button>
+      <button type="button" id="resetFilters" class="btn btn-secondary">Reset</button>
+    </div>
+  </form>
+
+  <div class="table-info">
+    <span>Total Records: <strong id="totalRecords">0</strong></span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Employee ID</th>
+          <th>Date</th>
+          <th>Check In</th>
+          <th>Check Out</th>
+          <th>Hours</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<%- include('partials/footer') %>

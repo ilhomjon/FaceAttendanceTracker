@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<div class="container">
+  <div class="page-header">
+    <h1>User Management</h1>
+    <a href="/users/create" class="btn btn-primary">+ Create User</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Hourly Rate</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (users.length === 0) { %>
+        <tr><td colspan="7" class="no-data">No users found</td></tr>
+        <% } %>
+        <% users.forEach(u => { %>
+        <tr>
+          <td><%= u.employee_id %></td>
+          <td><%= u.name %></td>
+          <td><%= u.email || '-' %></td>
+          <td><%= u.department || '-' %></td>
+          <td><span class="role-badge role-<%= u.role %>"><%= u.role %></span></td>
+          <td>$<%= parseFloat(u.hourly_rate).toFixed(2) %></td>
+          <td class="actions-cell">
+            <a href="/users/<%= u.id %>/edit" class="btn btn-sm btn-primary">Edit</a>
+            <% if (u.id !== currentUser.id) { %>
+            <button class="btn btn-sm btn-danger" onclick="deleteUser(<%= u.id %>, '<%= u.name %>')">Delete</button>
+            <% } %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+async function deleteUser(id, name) {
+  if (!confirm('Are you sure you want to deactivate ' + name + '?')) return;
+  try {
+    const res = await fetch('/users/' + id + '/delete', { method: 'POST' });
+    const data = await res.json();
+    if (res.ok) {
+      window.location.reload();
+    } else {
+      alert(data.error);
+    }
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+}
+</script>
+<%- include('partials/footer') %>

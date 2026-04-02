@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a href="/">Attendance Tracker</a>
+  </div>
+  <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+  <ul class="nav-links">
+    <li><a href="/" class="<%= typeof active !== 'undefined' && active === 'home' ? 'active' : '' %>">Home</a></li>
+    <li><a href="/register" class="<%= typeof active !== 'undefined' && active === 'register' ? 'active' : '' %>">Register Face</a></li>
+    <li><a href="/attendance" class="<%= typeof active !== 'undefined' && active === 'attendance' ? 'active' : '' %>">Attendance</a></li>
+    <li><a href="/dashboard" class="<%= typeof active !== 'undefined' && active === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
+    <% if (currentUser.role === 'superadmin' || currentUser.role === 'manager') { %>
+    <li><a href="/users" class="<%= typeof active !== 'undefined' && active === 'users' ? 'active' : '' %>">Users</a></li>
+    <li><a href="/reports" class="<%= typeof active !== 'undefined' && active === 'reports' ? 'active' : '' %>">Reports</a></li>
+    <% } %>
+  </ul>
+  <div class="nav-user">
+    <span class="user-info">
+      <span class="user-name"><%= currentUser.name %></span>
+      <span class="role-badge role-<%= currentUser.role %>"><%= currentUser.role %></span>
+    </span>
+    <a href="/logout" class="btn btn-sm btn-logout">Logout</a>
+  </div>
+  <% } else { %>
+  <div class="nav-user">
+    <a href="/login" class="btn btn-sm btn-login">Login</a>
+  </div>
+  <% } %>
+</nav>
